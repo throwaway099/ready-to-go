@@ -143,34 +143,35 @@ function Index() {
   return (
     <MotionConfig reducedMotion={prefersReducedMotion ? "always" : "never"}>
       <div className="relative min-h-screen">
-      <ScrollAtmosphere />
-      <UniverseBackground />
-      <OrbCursor />
-      {!booted && <BootSequence onDone={finishBoot} />}
-      <div inert={!booted}>
-        <a
-          href="#main-content"
-          className="absolute left-4 top-4 z-[110] -translate-y-20 rounded-md bg-stellar px-4 py-2 font-semibold text-primary-foreground focus:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-aurora"
-        >
-          Skip to content
-        </a>
-        <Navbar />
-        <main
-          id="main-content"
-          ref={mainRef}
-          tabIndex={-1}
-          className="relative z-10 focus:outline-none"
-        >
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certifications />
-        <Contact />
-      </main>
-      <div className="relative z-10">
-        <Footer />
+        <ScrollAtmosphere />
+        <UniverseBackground />
+        <OrbCursor />
+        {!booted && <BootSequence onDone={finishBoot} />}
+        <div inert={!booted}>
+          <a
+            href="#main-content"
+            className="absolute left-4 top-4 z-[110] -translate-y-20 rounded-md bg-stellar px-4 py-2 font-semibold text-primary-foreground focus:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-aurora"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main
+            id="main-content"
+            ref={mainRef}
+            tabIndex={-1}
+            className="relative z-10 focus:outline-none"
+          >
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Certifications />
+            <Contact />
+          </main>
+          <div className="relative z-10">
+            <Footer />
+          </div>
         </div>
       </div>
     </MotionConfig>
