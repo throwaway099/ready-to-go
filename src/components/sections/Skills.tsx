@@ -19,6 +19,7 @@ function Planet({
       onFocus={() => onHover(skill)}
       onBlur={() => onHover(null)}
       aria-label={`Skill: ${skill.name}`}
+      aria-pressed={active}
       className="absolute left-1/2 top-1/2"
       style={{ width: skill.orbitRadius * 2, height: skill.orbitRadius * 2, marginLeft: -skill.orbitRadius, marginTop: -skill.orbitRadius }}
       animate={{ rotate: 360 }}
@@ -103,6 +104,7 @@ export function Skills() {
 
         {/* Detail panel */}
         <Reveal delay={0.15} className="glass min-h-[280px] rounded-3xl p-8">
+          <div aria-live="polite" aria-atomic="true">
           <AnimatePresence mode="wait">
             {active ? (
               <motion.div
@@ -154,11 +156,12 @@ export function Skills() {
                   AWAITING SELECTION
                 </div>
                 <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-                  Hover over a planet to scan its technology signature.
+                  Focus or hover over a planet to scan its technology signature.
                 </p>
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
         </Reveal>
       </div>
     </section>
