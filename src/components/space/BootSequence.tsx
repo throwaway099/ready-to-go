@@ -23,6 +23,7 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
     const start = performance.now();
     const duration = 2400;
     let raf = 0;
+    let finishTimer: number | undefined;
     const step = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
       // Ease-out for a premium feel
@@ -31,11 +32,14 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
         raf = requestAnimationFrame(step);
       } else {
         setExiting(true);
-        setTimeout(onDone, 700);
+        finishTimer = window.setTimeout(onDone, 700);
       }
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (finishTimer !== undefined) window.clearTimeout(finishTimer);
+    };
   }, [onDone]);
 
   const lineIndex = Math.min(
@@ -79,18 +83,33 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
           </motion.div>
 
           {/* Diagnostics */}
-          <div className="mb-6 h-5 font-mono text-[11px] tracking-[0.3em] text-muted-foreground">
+          <div role="status" aria-live="polite" aria-atomic="true" className="mb-6 h-5 font-mono text-[11px] tracking-[0.3em] text-muted-foreground">
             {bootLines[lineIndex]}
           </div>
 
           {/* Progress bar */}
-          <div className="h-px w-64 overflow-hidden bg-border">
+          <div
+            role="progressbar"
+            aria-label="Portfolio loading"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+            className="h-px w-64 overflow-hidden bg-border"
+          >
             <motion.div
               className="h-full bg-gradient-to-r from-stellar to-aurora"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="mt-4 font-mono text-sm text-stellar">{progress}%</div>
+          <div aria-hidden="true" className="mt-4 font-mono text-sm text-stellar">{progress}%</div>
+          <button
+            type="button"
+            autoFocus
+            onClick={onDone}
+            className="mt-8 rounded-full border border-stellar/50 px-5 py-2 text-sm font-semibold text-starlight transition-colors hover:bg-stellar/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aurora"
+          >
+            Skip intro
+          </button>
         </motion.div>
       ) : (
         <motion.div
