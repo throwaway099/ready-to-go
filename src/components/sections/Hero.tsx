@@ -1,34 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
   useMotionValue,
   useSpring,
   useTransform,
-  AnimatePresence,
 } from "framer-motion";
 import { FiDownload, FiMail, FiArrowDown } from "react-icons/fi";
-import { profile, heroTitles } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
 
 function RotatingTitle() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % heroTitles.length), 2600);
-    return () => clearInterval(id);
-  }, []);
   return (
-    <div className="relative h-8 overflow-hidden md:h-10">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={heroTitles[index]!}
-          initial={{ y: 32, opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: -32, opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-x-0 text-center font-mono text-lg tracking-[0.25em] text-stellar md:text-xl"
-        >
-          {heroTitles[index]!.toUpperCase()}
-        </motion.span>
-      </AnimatePresence>
+    <div className="relative h-8 md:h-10">
+      <span className="absolute inset-x-0 text-center font-mono text-lg tracking-[0.25em] text-stellar md:text-xl">
+        {profile.tagline.toUpperCase()}
+      </span>
     </div>
   );
 }
@@ -148,8 +133,7 @@ export function Hero() {
           <RotatingTitle />
         </div>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-          {profile.tagline} — building intelligent systems and cinematic
-          digital experiences from {profile.location}.
+          Building intelligent systems and cinematic digital experiences from {profile.location}.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button

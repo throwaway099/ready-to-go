@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Dhruv Parashar",
-  tagline: "AI Engineer | Full Stack Developer | ML Enthusiast",
+  tagline: "AI Engineer",
   email: "you@example.com",
   phone: "+91 00000 00000",
   location: "City, India",
@@ -21,15 +21,6 @@ export const profile = {
     devto: "",
   },
 };
-
-export const heroTitles = [
-  "AI Engineer",
-  "Full Stack Developer",
-  "ML Engineer",
-  "Backend Developer",
-  "Creator",
-  "Builder",
-];
 
 export const about = {
   quote: profile.quote,
@@ -185,7 +176,7 @@ export const experience = [
   },
   {
     company: "Startup Labs",
-    role: "Full Stack Developer Intern",
+    role: "Software Engineering Intern",
     duration: "Jan 2025 — May 2025",
     description:
       "Shipped customer-facing features across the stack, from React interfaces to API design and database modeling.",
