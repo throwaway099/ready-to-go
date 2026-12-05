@@ -24,7 +24,10 @@ export function Navbar() {
   }, []);
 
   const go = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    document.getElementById(id)?.scrollIntoView({ behavior });
   };
 
   return (
@@ -57,7 +60,8 @@ export function Navbar() {
           <button
             key={s.id}
             onClick={() => go(s.id)}
-            aria-current={active === s.id ? "true" : undefined}
+            aria-label={s.label}
+            aria-current={active === s.id ? "location" : undefined}
             className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-300 ${
               active === s.id
                 ? "text-primary-foreground"

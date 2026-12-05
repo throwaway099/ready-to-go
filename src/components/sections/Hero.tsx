@@ -28,6 +28,7 @@ function AICore() {
   const rotateY = useTransform(sx, [-0.5, 0.5], [-14, 14]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const onMove = (e: MouseEvent) => {
       mx.set(e.clientX / window.innerWidth - 0.5);
       my.set(e.clientY / window.innerHeight - 0.5);
@@ -111,8 +112,12 @@ function AICore() {
 }
 
 export function Hero() {
-  const go = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    document.getElementById(id)?.scrollIntoView({ behavior });
+  };
 
   return (
     <section
