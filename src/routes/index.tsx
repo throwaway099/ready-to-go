@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { MotionConfig, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import { UniverseBackground } from "@/components/space/UniverseBackground";
 import { OrbCursor } from "@/components/space/OrbCursor";
@@ -115,6 +116,12 @@ function ScrollAtmosphere() {
 
 function Index() {
   const [booted, setBooted] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const finishBoot = useCallback(() => {
+    setBooted(true);
+    window.requestAnimationFrame(() => mainRef.current?.focus());
+  }, []);
 
   // Lenis smooth scroll — flying through space
   useEffect(() => {
@@ -134,13 +141,26 @@ function Index() {
   }, []);
 
   return (
-    <div className="relative min-h-screen">
+    <MotionConfig reducedMotion={prefersReducedMotion ? "always" : "never"}>
+      <div className="relative min-h-screen">
       <ScrollAtmosphere />
       <UniverseBackground />
       <OrbCursor />
-      {!booted && <BootSequence onDone={() => setBooted(true)} />}
-      <Navbar />
-      <main className="relative z-10">
+      {!booted && <BootSequence onDone={finishBoot} />}
+      <div inert={!booted}>
+        <a
+          href="#main-content"
+          className="absolute left-4 top-4 z-[110] -translate-y-20 rounded-md bg-stellar px-4 py-2 font-semibold text-primary-foreground focus:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-aurora"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main
+          id="main-content"
+          ref={mainRef}
+          tabIndex={-1}
+          className="relative z-10 focus:outline-none"
+        >
         <Hero />
         <About />
         <Skills />
@@ -151,7 +171,8 @@ function Index() {
       </main>
       <div className="relative z-10">
         <Footer />
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }
